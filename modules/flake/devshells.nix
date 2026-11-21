@@ -1,4 +1,4 @@
-# Development shells: `nix develop` (nix tooling), `nix develop .#python`, `.#rust`, `.#qt6`.
+# Development shells: `nix develop` (nix tooling), `nix develop .#python`, `.#rust`, `.#tauri`, `.#qt6`.
 # Qt shells use the nixpkgs-manual pattern (wrapQtAppsHook + re-exec'd bash) so QT_PLUGIN_PATH/QML paths are set.
 { ... }:
 {
@@ -90,6 +90,35 @@
           ];
           RUST_SRC_PATH = "${pkgs.rust.packages.stable.rustPlatform.rustLibSrc}";
           shellHook = qtShellHook;
+        };
+
+        # Tauri v2 apps (Rust backend + WebKitGTK webview): `nix develop ~/nixos#tauri`.
+        tauri = pkgs.mkShell {
+          packages = with pkgs; [
+            rustc
+            cargo
+            clippy
+            rustfmt
+            rust-analyzer
+            nodejs
+            pkg-config
+            openssl
+            dbus
+            glib
+            gtk3
+            libsoup_3
+            webkitgtk_4_1
+            librsvg
+            cairo
+            pango
+            gdk-pixbuf
+            atk
+            xdotool
+          ];
+          RUST_SRC_PATH = "${pkgs.rust.packages.stable.rustPlatform.rustLibSrc}";
+          shellHook = ''
+            export XDG_DATA_DIRS="${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs.gsettings-desktop-schemas.name}:${pkgs.gtk3}/share/gsettings-schemas/${pkgs.gtk3.name}:$XDG_DATA_DIRS"
+          '';
         };
 
         qt6 = pkgs.mkShell {
