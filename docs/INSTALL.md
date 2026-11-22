@@ -18,7 +18,7 @@ Install (NixOS minimal ISO; Secure Boot **temporarily disabled** in firmware —
    (omit files.json/bundles.json); `cp /mnt/Files/migration/ssh_host_ed25519_key* /mnt/etc/ssh/ && chmod 600 /mnt/etc/ssh/ssh_host_ed25519_key`
 9. `mkdir -p /mnt/tmp && export TMPDIR=/mnt/tmp`
    `nixos-install --flake /root/nixos#moonwhite --no-root-passwd --accept-flake-config \
-      --option extra-substituters "file:///mnt/Files/migration/nix-cache https://attic.xuyh0120.win/lantian https://niri.cachix.org" \
+      --option extra-substituters "file:///mnt/Files/migration/nix-cache https://cache.lantian.pub/lantian https://niri.cachix.org" \
       --option require-sigs false`
 10. `nixos-enter --root /mnt -c 'sbctl verify'` → every `.EFI` under /boot/EFI signed. `umount -R /mnt`, reboot, re-enable Secure Boot.
 
@@ -48,7 +48,8 @@ No migration to carry over — differences from the moonwhite flow above:
    sops, not asked on first boot. Commit.
 3. Secure Boot: fresh board, so no key reuse. In firmware, clear/erase Secure Boot keys to enter **Setup Mode**
    and leave Secure Boot off for the install. After disko + the host-key copy, from the installer:
-   `nixos-enter --root /mnt -c 'sbctl create-keys'`, then install, then after first boot
+   `nix-shell -p sbctl --run 'sbctl create-keys -d /mnt/var/lib/sbctl -e /mnt/var/lib/sbctl/keys'`
+   (not `nixos-enter`: it needs an installed system in /mnt), then install, then after first boot
    `sudo sbctl enroll-keys -m` (keep the `-m` Microsoft option) and re-enable Secure Boot.
 4. Disko: `... disko ... --flake /root/nixos#mighty` — only the 2 TB disk (`hostSpec.osDisk`) is touched;
    verify with `lsblk` that the 4 TB is untouched before AND after. The LUKS passphrase you type here is

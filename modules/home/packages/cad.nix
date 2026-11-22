@@ -7,6 +7,7 @@
       home.packages = with pkgs; [
         freecad
         openscad
+        solidcraft # upstream flake input (tangency-labs/solidcraft)
         kicad
         orca-slicer
         lycheeslicer

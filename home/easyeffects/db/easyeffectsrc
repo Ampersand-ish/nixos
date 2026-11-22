@@ -9,10 +9,10 @@ mostUsedPresets=IEMs Bass boost,Standard
 outputDevice=alsa_output.usb-FIIO_FIIO_KA13-01.analog-stereo
 plugins=bass_enhancer#0,limiter#0
 usedPresets=IEMs Bass boost:94,Standard:2
+visiblePage=pluginsPage
 visiblePlugin=bass_enhancer#0
 
 [Window]
 autostartOnLogin=true
 height=1424
-visiblePage=inputPage
 width=1268

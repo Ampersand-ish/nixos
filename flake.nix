@@ -4,12 +4,12 @@
   nixConfig = {
     extra-substituters = [
       "https://niri.cachix.org"
-      "https://attic.xuyh0120.win/lantian"
+      "https://cache.lantian.pub/lantian"
       "https://nix-community.cachix.org"
     ];
     extra-trusted-public-keys = [
       "niri.cachix.org-1:Xfjzn4R91yzPPQd4r7s06DH7gvz/OEApKd68GYcIQwM="
-      "lantian:EeAUQ+W+6r7EtwnmYjeVwx5kOGEBpjlBfPlzGlTNvHc="
+      "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
       "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
     ];
   };
@@ -59,11 +59,6 @@
       url = "github:noctalia-dev/noctalia-shell";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # Track opencode upstream for latest releases instead of nixpkgs-unstable.
-    opencode = {
-      url = "github:sst/opencode";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     # DankMaterialShell (tracks the latest release tag via the stable branch).
     dms = {
       url = "github:AvengeMedia/DankMaterialShell/stable";
@@ -83,9 +78,16 @@
 
     # Deliberately NOT following nixpkgs: overlays.pinned must match the
     # nixpkgs the kernels were built against to hit the lantian binary cache.
-    # Pinned to the rev before the 2026-11-05 flake update (kernel 7.2.8; that update
-    # moved to 7.3.1). Restore the `release` branch URL to track new kernels again.
-    nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/b1332396df6e880d7e3b6b451c6a74132ce8cf66";
+    # Was pinned to b1332396 (kernel 7.2.8) to avoid display blanking on 7.3.1.
+    # Pin to that rev again if the blanking comes back.
+    nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
+
+    # SolidCraft: parametric 3D CAD in Rust; upstream flake builds it from source.
+    # Pinned to the stable tag (GitHub "Latest" is often a prerelease). Bump the tag to update.
+    solidcraft = {
+      url = "github:tangency-labs/solidcraft/v0.45.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     # CachyOS-Settings as a standalone NixOS module (sysctl, udev, systemd, ZRAM, THP, I/O).
     cachyos-settings = {

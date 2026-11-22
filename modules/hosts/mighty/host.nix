@@ -30,6 +30,7 @@
         android-mic
         printing
         udev
+        cooling
         firmware
         power
         networkmanager

@@ -24,6 +24,7 @@
         "kvm-intel"
         "uinput"
         "i2c-dev"
+        "nct6775" # Super I/O sensors/fans (NCT6799D on this board), for CoolerControl
       ];
       hardware.cpu.intel.updateMicrocode = true;
     };

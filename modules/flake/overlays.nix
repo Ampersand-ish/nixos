@@ -7,32 +7,10 @@
       smithaySrc = inputs.smithay-spicy-src;
     };
     sddm-theme-field = final.callPackage ../../pkgs/sddm-theme-field/package.nix { };
-
-    # opencode from upstream (sst/opencode) for latest releases. Call their
-    # packaging files directly and take the node_modules output hash from their
-    # committed hashes.json so input bumps need no manual hash updates.
-    # Caveat: if nixpkgs' bun drifts from the one upstream used to generate it,
-    # the build fails with a hash mismatch -- pin a hash here temporarily. The
-    # same happens when upstream's hashes.json lags behind its bun.lock.
-    opencode =
-      let
-        hashes = builtins.fromJSON (builtins.readFile (inputs.opencode + "/nix/hashes.json"));
-        node-modules = final.callPackage (inputs.opencode + "/nix/node_modules.nix") {
-          rev = builtins.substring 0 7 inputs.opencode.rev;
-          # Temporary pin: hashes.json is stale at this rev (not updated since
-          # 56ec471, bun.lock changed 9 times after). Restore the lookup below
-          # once upstream catches up.
-          # hash = hashes.nodeModules.${final.stdenv.hostPlatform.system};
-          hash = "sha256-NVObLjYRxsLTwnlbGJgnjj1kfKfQvNya4lj0O+HaSjY=";
-        };
-      in
-      (final.callPackage (inputs.opencode + "/nix/opencode.nix") {
-        node_modules = node-modules;
-      }).overrideAttrs (old: {
-        # build.ts imports ../../../script/native-arch, but upstream's
-        # node_modules.nix fileset omits the root script/ dir.
-        src = inputs.opencode;
-      });
+    sddm-theme-qylock = final.callPackage ../../pkgs/sddm-theme-qylock/package.nix { };
+    savage-wind = final.callPackage ../../pkgs/savage-wind/package.nix { };
+    triforce = final.callPackage ../../pkgs/triforce/package.nix { };
+    solidcraft = inputs.solidcraft.packages.${final.stdenv.hostPlatform.system}.solidcraft;
 
     # rclone's MEGA backend persists session state (session_id/master_key) by
     # rewriting its --config file after each fresh login. With the fstab mount
@@ -165,7 +143,7 @@
     in
     {
       packages = {
-        inherit (ours) niri-spicy sddm-theme-field;
+        inherit (ours) niri-spicy sddm-theme-field sddm-theme-qylock savage-wind triforce solidcraft;
       };
     };
 }

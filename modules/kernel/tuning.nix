@@ -18,9 +18,9 @@
       };
 
       # sched_ext schedulers are available on CachyOS kernels; off by default (was not used on Arch).
-      services.scx = {
+      services.scx-loader = {
         enable = false;
-        scheduler = "scx_lavd";
+        config.default_sched = "scx_lavd";
       };
     };
 }

@@ -12,6 +12,8 @@
         gamescope
         goverlay
         furmark
+        savage-wind # native BotW port (pkgs/savage-wind)
+        triforce # native OoT port (pkgs/triforce)
         wineWow64Packages.stagingFull # closest in-tree equivalent of wine-cachyos (staging + full deps)
       ];
     };
