@@ -27,5 +27,13 @@
         "nct6775" # Super I/O sensors/fans (NCT6799D on this board), for CoolerControl
       ];
       hardware.cpu.intel.updateMicrocode = true;
+
+      # RX 9070 XT: lock VRAM clock (MCLK) to the top level (5 = 1258 MHz).
+      # On kernel 7.3.x, MCLK level changes blank the monitor for ~2 s at 3840x2160@240
+      # over HDMI FRL (vblank ~347 us is too short for the switch). Core clock stays dynamic.
+      # Remove when a kernel fixes it: test with `auto` and log pp_dpm_mclk during video playback.
+      services.udev.extraRules = ''
+        ACTION=="add", SUBSYSTEM=="drm", KERNEL=="card[0-9]", DRIVERS=="amdgpu", ATTRS{vendor}=="0x1002", ATTRS{device}=="0x7550", ATTR{device/power_dpm_force_performance_level}="manual", ATTR{device/pp_dpm_mclk}="5"
+      '';
     };
 }
