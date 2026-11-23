@@ -6,20 +6,18 @@ spawn-at-startup "noctalia"
 
 // Layer rules
 
-// Noctalia shell surfaces: translucent bar/panels, blurred popups
+// Noctalia shell surfaces: opaque bar/panels and popups
 layer-rule {
     match namespace=r#"^noctalia-(bar-[^"]+|notification|dock|panel|attached-panel|osd)$"#
-    opacity 0.95
     background-effect {
         xray false
         blur false
     }
     popups {
-        opacity 0.98
         geometry-corner-radius 15
         background-effect {
             xray false
-            blur true
+            blur false
         }
     }
 }
