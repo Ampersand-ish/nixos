@@ -8,6 +8,7 @@
         freecad
         openscad
         solidcraft # upstream flake input (tangency-labs/solidcraft)
+        mitcad # own package (pkgs/mitcad), AppImage from mitcad.org
         kicad
         orca-slicer
         lycheeslicer

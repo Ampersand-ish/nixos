@@ -10,6 +10,7 @@
     sddm-theme-qylock = final.callPackage ../../pkgs/sddm-theme-qylock/package.nix { };
     savage-wind = final.callPackage ../../pkgs/savage-wind/package.nix { };
     triforce = final.callPackage ../../pkgs/triforce/package.nix { };
+    mitcad = final.callPackage ../../pkgs/mitcad/package.nix { };
     solidcraft = inputs.solidcraft.packages.${final.stdenv.hostPlatform.system}.solidcraft;
 
     # rclone's MEGA backend persists session state (session_id/master_key) by
@@ -143,7 +144,7 @@
     in
     {
       packages = {
-        inherit (ours) niri-spicy sddm-theme-field sddm-theme-qylock savage-wind triforce solidcraft;
+        inherit (ours) niri-spicy sddm-theme-field sddm-theme-qylock savage-wind triforce mitcad solidcraft;
       };
     };
 }
