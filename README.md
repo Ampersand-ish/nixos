@@ -29,7 +29,8 @@ packages under `pkgs/`.
 nh os switch            # rebuild (flake path is configured in programs.nh)
 nh os boot              # build + set as next boot without switching
 nh clean all            # runs weekly automatically as well
-nix flake update        # bump everything; or: nix flake update niri-spicy-src smithay-spicy-src
+tack update             # bump everything; or: tack update niri-spicy-src smithay-spicy-src
+tack look               # show what an update would change; tack undo reverts the last update
 ```
 
 Mutable, out-of-store directories (edit in place, commit when happy): `home/nvim`, `home/opencode`, `home/rclone`,

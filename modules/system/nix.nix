@@ -1,4 +1,4 @@
-# Nix daemon settings, binary caches, nh (nix helper) as the rebuild/cleanup front-end.
+# Nix daemon settings, binary caches, nh (nix helper) as the rebuild/cleanup front-end, tack for input pins.
 { ... }:
 {
   flake.modules.nixos.nix =
@@ -40,6 +40,10 @@
           extraArgs = "--keep 5 --keep-since 7d";
         };
       };
+
+      # Flake inputs are tack pins (.tack/pins.toml); `tack update` replaces
+      # `nix flake update`. The package comes from the overlay (tack pin).
+      programs.tack.enable = true;
 
       # LazyVim/Mason and other prebuilt binaries need a dynamic loader.
       programs.nix-ld.enable = true;

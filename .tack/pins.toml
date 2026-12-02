@@ -1,0 +1,183 @@
+# tack pins
+# edit by hand or with tack add / rm / alias
+# nix reads pins.lock.json
+# this file drives tack update
+
+# shorturl schemes
+# scheme rest expands rest into {path}
+[shorturls]
+# gh = "github:{path}"
+
+# all_follow maps input names at every depth to the top-level pin they follow
+# opt out per-input with exclude_follow, scope with flake: or tack:
+[all_follow]
+# nixpkgs = "nixpkgs"
+# nixpkgs = ["nixpkgs-stable", "nixpkgs-unstable"]
+
+# recursively omit selected upstream inputs from every top-level pin
+[omit_inputs]
+# names = ["flake-compat", "tack:cachix"]
+
+# signers name the public keys pins can require, as an ssh key line, an
+# armored pgp key, a file under .tack holding either, or an array of those.
+# `tack signer add <name> --github <user>` fills one in from GitHub
+[signers]
+# alice = "ssh-ed25519 AAAA..."
+
+# default fetch_mode for fetch pins ("eval" or "build")
+# [tack]
+# fetch_mode = "build"
+# type = "fetch"
+
+# inputs.<name> fields
+#   url             required, shorturl ok, ?rev=<sha> pins an exact commit
+#   type            flake (default), fetch, or fixed, overrides [tack] type
+#   flake           legacy false means type = "fetch"
+#   follows         { child = "pin" } immediate-input override map, or a
+#                   "pin/input" string in place of every other field to make
+#                   this pin that input
+#   exclude_follow  all_follow names to skip, flake:/tack: scoped or *
+#   omit_inputs     upstream input names to omit recursively for this pin
+#   keep_inputs     omitted input names to allow recursively for this pin
+#   dir             subdir holding flake.nix
+#   submodules      fetch git submodules
+#   unpack          fixed-only tarball or file
+#   fetch_mode      fetch-only "eval" (default) or "build" to defer fetching to build time
+#   signers         names from [signers], one of whom must have signed the locked commit
+#   patches         patch urls or files relative to this dir, applied in order
+#   tag             follow the newest tag like "v{version}", where {version} is numbers
+#                   joined by `.` `-` or `_`, so non-numeric tags like "v2.1-rc1" are
+#                   skipped, needs a github, gitlab or network git url with
+#                   no ref or rev, not file://, or for a fixed pin a release
+#                   download url naming the asset with {tag} or {version}. a trailing
+#                   * matches anything after, like a build hash in "b{version}-*". a
+#                   named placeholder like {commit} matches letters and digits and can
+#                   also be used in the url
+#   tags_from       fixed-only repo url or http(s) page to read tag's tags from, for an
+#                   asset that isn't a release download
+[inputs]
+
+# CachyOS-Settings as a standalone NixOS module (sysctl, udev, systemd, ZRAM, THP, I/O).
+[inputs.cachyos-settings]
+url = "github:Daaboulex/cachyos-settings-nix"
+
+[inputs.cachyos-settings.follows]
+nixpkgs = "nixpkgs"
+
+# DankSearch (dsearch): fast file search backing the DMS launcher.
+[inputs.danksearch]
+url = "github:AvengeMedia/danksearch"
+
+[inputs.danksearch.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.disko]
+url = "github:nix-community/disko"
+
+[inputs.disko.follows]
+nixpkgs = "nixpkgs"
+
+# DankMaterialShell (tracks the latest release tag via the stable branch).
+[inputs.dms]
+url = "github:AvengeMedia/DankMaterialShell/stable"
+
+[inputs.dms.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.flake-parts]
+url = "github:hercules-ci/flake-parts"
+
+[inputs.flake-parts.follows]
+nixpkgs-lib = "nixpkgs"
+
+[inputs.home-manager]
+url = "github:nix-community/home-manager"
+
+[inputs.home-manager.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.import-tree]
+url = "github:vic/import-tree"
+
+[inputs.lanzaboote]
+url = "github:nix-community/lanzaboote/v1.1.0"
+
+[inputs.lanzaboote.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.niri-flake]
+url = "github:sodiboo/niri-flake"
+
+[inputs.niri-flake.follows]
+nixpkgs = "nixpkgs"
+
+# spicy-niri: losnoco's niri fork + its smithay fork (sibling path dep).
+# Only the source is used. The type stays "flake" (the default), not "fetch":
+# a fetch pin is a plain path, and pkgs/niri-spicy reads shortRev and
+# lastModifiedDate from this pin for its version string.
+[inputs.niri-spicy-src]
+url = "github:losnoco/niri/spicy-main"
+
+# Deliberately NOT following nixpkgs: overlays.pinned must match the
+# nixpkgs the kernels were built against to hit the lantian binary cache.
+# Was pinned to b1332396 (kernel 7.2.8) to avoid display blanking on 7.3.1.
+# Pin to that rev again if the blanking comes back (`tack freeze`).
+[inputs.nix-cachyos-kernel]
+url = "github:xddxdd/nix-cachyos-kernel/release"
+
+# Proton-CachyOS (community package; auto-tracks CachyOS releases).
+[inputs.nix-proton-cachyos]
+url = "github:kimjongbing/nix-proton-cachyos"
+
+[inputs.nix-proton-cachyos.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.nixos-hardware]
+url = "github:NixOS/nixos-hardware"
+
+[inputs.nixpkgs]
+url = "github:NixOS/nixpkgs/nixos-unstable"
+
+# Zotero 10.0.4 in nixpkgs builds Zotero's Firefox-based runtime from ESR
+# 153, but Zotero 10.0.4's omni.ja patch script only supports ESR 140 (the
+# AboutTranslations actor was refactored in ActorManagerParent.sys.mjs),
+# so the build fails. Pin to the last nixos-unstable rev where Zotero
+# (10.0.2, ESR 140) built. Drop once nixpkgs adapts Zotero to ESR 153.
+[inputs.nixpkgs-zotero]
+url = "github:NixOS/nixpkgs/545c226a9af7f59fba5c3873f7c6a65e014c8f5f"
+
+[inputs.noctalia-shell]
+url = "github:noctalia-dev/noctalia-shell"
+
+[inputs.noctalia-shell.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.smithay-spicy-src]
+url = "github:losnoco/smithay/spicy-master"
+type = "fetch"
+
+# SolidCraft: parametric 3D CAD in Rust; upstream flake builds it from source.
+# Pinned to the stable tag (GitHub "Latest" is often a prerelease). Bump the tag to update.
+[inputs.solidcraft]
+url = "github:tangency-labs/solidcraft/v0.45.0"
+
+[inputs.solidcraft.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.sops-nix]
+url = "github:Mic92/sops-nix"
+
+[inputs.sops-nix.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.stylix]
+url = "github:nix-community/stylix"
+
+[inputs.stylix.follows]
+nixpkgs = "nixpkgs"
+
+# tack itself: nixpkgs still has 1.0.1, which has no freeze/patch/tree. No
+# nixpkgs follow, so the build uses upstream's own pins. After a bump, run
+# `tack init --resolver` to refresh .tack/default.nix.
+[inputs.tack]
+url = "github:manic-systems/tack/v2.0.0"

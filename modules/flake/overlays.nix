@@ -12,6 +12,8 @@
     triforce = final.callPackage ../../pkgs/triforce/package.nix { };
     mitcad = final.callPackage ../../pkgs/mitcad/package.nix { };
     solidcraft = inputs.solidcraft.packages.${final.stdenv.hostPlatform.system}.solidcraft;
+    # Pin manager for .tack/pins.toml; replaces nixpkgs' older tack (see the pin).
+    tack = inputs.tack.packages.${final.stdenv.hostPlatform.system}.tack;
 
     # rclone's MEGA backend persists session state (session_id/master_key) by
     # rewriting its --config file after each fresh login. With the fstab mount
