@@ -1,19 +1,16 @@
 # Mitcad: open-source parametric 3D CAD (Qt 6 + Open CASCADE), https://mitcad.org.
 # Upstream ships only an AppImage for Linux. The in-app updater cannot replace
-# a store path, so bump version + hash here instead.
+# a store path. The AppImage and its version come from the `mitcad` tack pin
+# (see modules/flake/overlays.nix); update with `tack update mitcad`.
 {
   lib,
   appimageTools,
-  fetchurl,
   runtimeShell,
+  src,
+  version,
 }:
 let
   pname = "mitcad";
-  version = "0.79.0";
-  src = fetchurl {
-    url = "https://github.com/mitcad/Mitcad/releases/download/v${version}/Mitcad-${version}-x86_64.AppImage";
-    hash = "sha256-kEVm8i8klk+9LcHzjW2Nbe2T661GKxOcRZDWRk22ifw=";
-  };
   contents = appimageTools.extract { inherit pname version src; };
 in
 appimageTools.wrapType2 {

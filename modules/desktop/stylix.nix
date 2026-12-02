@@ -72,8 +72,6 @@
       gnome.enable = false;
       mpv.enable = false;
       zed.enable = false;
-      # HM removed programs.wayprompt (package dropped from nixpkgs); stylix still sets it.
-      wayprompt.enable = false;
       # kept ON (defaults): fontconfig, font-packages, fzf, mangohud, cursor
     };
   };

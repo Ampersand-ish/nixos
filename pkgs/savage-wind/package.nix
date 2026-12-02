@@ -1,18 +1,16 @@
 # Savage Wind: native PC port (static recompilation) of Zelda: Breath of the Wild.
 # Bring your own game dump. Data lives in ~/.local/share/savagewind; the in-app
-# updater cannot replace a store path, so bump version + hash here instead.
+# updater cannot replace a store path. The AppImage and its version come from the
+# `savage-wind` tack pin (see modules/flake/overlays.nix); update with
+# `tack update savage-wind`.
 {
   lib,
   appimageTools,
-  fetchurl,
+  src,
+  version,
 }:
 let
   pname = "savage-wind";
-  version = "0.6.0-alpha.6";
-  src = fetchurl {
-    url = "https://github.com/Revivedx/SavageWindRecomp/releases/download/v${version}/Savage_Wind-${version}-x86_64.AppImage";
-    hash = "sha256-sGMRb17ldRXrvK0SqidrGUqONJu0TVB87YQX30ttj9c=";
-  };
   contents = appimageTools.extractType2 { inherit pname version src; };
 in
 appimageTools.wrapType2 {

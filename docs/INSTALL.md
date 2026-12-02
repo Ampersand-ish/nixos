@@ -12,6 +12,8 @@ Pre-flight (on the old system)
 Install (NixOS minimal ISO; Secure Boot **temporarily disabled** in firmware — do NOT clear/reset keys)
 5. `nmcli dev wifi connect <ssid> password <psk>`; `sudo -i`
 6. `mount -o ro /dev/disk/by-uuid/a425327f-f5e7-45e0-91c0-a26f0fb0aedd /mnt/Files`; `git clone` (or copy) this repo to `/root/nixos`
+   A pin with `patches` in `.tack/pins.toml` (nixpkgs has one) needs its patched tree in the store before any
+   flake command: `nix-build /root/nixos/.tack -A _patched --no-out-link` (on an installed system: `tack materialize`).
 7. `nix --extra-experimental-features "nix-command flakes" run github:nix-community/disko/latest -- --mode destroy,format,mount --flake /root/nixos#moonwhite`
    → only the SN735 (`hostSpec.osDisk`) is touched. Verify with `lsblk` that `nvme0n1` (Crucial, /mnt/Files) is untouched.
 8. `mkdir -p /mnt/var/lib/sbctl /mnt/etc/ssh && cp -a /mnt/Files/migration/sbctl/{GUID,keys} /mnt/var/lib/sbctl/`

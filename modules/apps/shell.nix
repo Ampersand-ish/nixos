@@ -77,6 +77,13 @@
           zstyle ':completion:*' menu no
           zstyle ':fzf-tab:complete:cd:*' fzf-preview 'ls --color $realpath'
           zstyle ':fzf-tab:complete:__zoxide_z:*' fzf-preview 'ls --color $realpath'
+
+          # tack asks the GitHub API about every pin. Without a token GitHub
+          # allows 60 requests per hour and `tack update` fails with "auth".
+          # Reuse the gh login (tack reads GH_TOKEN, not git's credential helper).
+          tack() {
+            GH_TOKEN="''${GH_TOKEN:-$(gh auth token 2>/dev/null)}" command tack "$@"
+          }
         '';
       };
 

@@ -137,6 +137,9 @@ url = "github:NixOS/nixos-hardware"
 
 [inputs.nixpkgs]
 url = "github:NixOS/nixpkgs/nixos-unstable"
+# anydesk: split the patchelf call (the one-call form segfaults on start).
+# `tack update` removes the patch when the pull request lands.
+patches = ["https://github.com/NixOS/nixpkgs/pull/581673"]
 
 # Zotero 10.0.4 in nixpkgs builds Zotero's Firefox-based runtime from ESR
 # 153, but Zotero 10.0.4's omni.ja patch script only supports ESR 140 (the
@@ -147,7 +150,9 @@ url = "github:NixOS/nixpkgs/nixos-unstable"
 url = "github:NixOS/nixpkgs/545c226a9af7f59fba5c3873f7c6a65e014c8f5f"
 
 [inputs.noctalia-shell]
-url = "github:noctalia-dev/noctalia-shell"
+# Upstream renamed the repository from noctalia-shell to noctalia; tack does not
+# follow the GitHub redirect. The pin name stays, because modules use it.
+url = "github:noctalia-dev/noctalia"
 
 [inputs.noctalia-shell.follows]
 nixpkgs = "nixpkgs"
@@ -181,3 +186,29 @@ nixpkgs = "nixpkgs"
 # `tack init --resolver` to refresh .tack/default.nix.
 [inputs.tack]
 url = "github:manic-systems/tack/v2.0.0"
+
+# AppImage releases for the packages in pkgs/ (see modules/flake/overlays.nix).
+# Each pin follows the newest release tag, so `tack update` can bring a new
+# version. Add `frozen = true` to a pin to hold it until you name it.
+[inputs.mitcad]
+url = "https://github.com/mitcad/Mitcad/releases/download/{tag}/Mitcad-{version}-x86_64.AppImage"
+type = "fixed"
+unpack = "file"
+tag = "v{version}"
+group = "appimages"
+
+[inputs.triforce]
+url = "https://git.triforceproject.com/triforce/downloads/releases/download/{tag}/Triforce-{tag}-x86_64.AppImage"
+type = "fixed"
+unpack = "file"
+tag = "v{version}"
+group = "appimages"
+
+# All releases so far are alpha or beta (v0.7.0-beta.1). A final tag such as
+# v1.0.0 does not match this template: change the template and the url then.
+[inputs.savage-wind]
+url = "https://github.com/Revivedx/SavageWindRecomp/releases/download/{tag}/Savage_Wind-{version}-{stage}.{n}-x86_64.AppImage"
+type = "fixed"
+unpack = "file"
+tag = "v{version}-{stage}.{n}"
+group = "appimages"

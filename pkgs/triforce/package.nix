@@ -1,18 +1,15 @@
 # Triforce: native PC port (static recompilation) of Zelda: Ocarina of Time.
 # The AppImage is the builder/launcher: it builds the game from your own dump
-# into ~/.local/share. Bump version + hash here to update.
+# into ~/.local/share. The AppImage and its version come from the `triforce`
+# tack pin (see modules/flake/overlays.nix); update with `tack update triforce`.
 {
   lib,
   appimageTools,
-  fetchurl,
+  src,
+  version,
 }:
 let
   pname = "triforce";
-  version = "0.6.0";
-  src = fetchurl {
-    url = "https://git.triforceproject.com/triforce/downloads/releases/download/v${version}/Triforce-v${version}-x86_64.AppImage";
-    hash = "sha256-rp597i7e6ajevys5s6dIadvFQyeeXWwh66t6x56anAI=";
-  };
   contents = appimageTools.extractType2 { inherit pname version src; };
 in
 appimageTools.wrapType2 {

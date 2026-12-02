@@ -1,5 +1,13 @@
 # Flake overlay with our own packages, plus perSystem exposure for `nix build .#<pkg>`.
 { inputs, ... }:
+let
+  # AppImage packages: a tack pin of type "fixed" holds the release file, and
+  # its lock entry holds the release tag (`tack update <name>` moves both).
+  appimagePin = name: {
+    src = inputs.${name};
+    version = builtins.substring 1 (-1) inputs._meta.${name}.tag; # drop the "v"
+  };
+in
 {
   flake.overlays.default = final: prev: {
     niri-spicy = final.callPackage ../../pkgs/niri-spicy/package.nix {
@@ -8,9 +16,9 @@
     };
     sddm-theme-field = final.callPackage ../../pkgs/sddm-theme-field/package.nix { };
     sddm-theme-qylock = final.callPackage ../../pkgs/sddm-theme-qylock/package.nix { };
-    savage-wind = final.callPackage ../../pkgs/savage-wind/package.nix { };
-    triforce = final.callPackage ../../pkgs/triforce/package.nix { };
-    mitcad = final.callPackage ../../pkgs/mitcad/package.nix { };
+    savage-wind = final.callPackage ../../pkgs/savage-wind/package.nix (appimagePin "savage-wind");
+    triforce = final.callPackage ../../pkgs/triforce/package.nix (appimagePin "triforce");
+    mitcad = final.callPackage ../../pkgs/mitcad/package.nix (appimagePin "mitcad");
     solidcraft = inputs.solidcraft.packages.${final.stdenv.hostPlatform.system}.solidcraft;
     # Pin manager for .tack/pins.toml; replaces nixpkgs' older tack (see the pin).
     tack = inputs.tack.packages.${final.stdenv.hostPlatform.system}.tack;
@@ -92,27 +100,6 @@
     # Zotero 10.0.4 in nixpkgs breaks against Firefox ESR 153 (Zotero's omni.ja
     # patch script targets ESR 140) -- see the nixpkgs-zotero input in flake.nix.
     zotero = inputs.nixpkgs-zotero.legacyPackages.${final.system}.zotero;
-
-    # AnyDesk rebuilt the 8.1.0 tarball in place on 2026-11-03 without bumping the
-    # version, so nixpkgs' pin no longer matches. The new binary is identical to
-    # the one in their signed apt repo. Drop this once nixpkgs updates its pin; a
-    # version bump fails with a hash mismatch here as a reminder.
-    # Setting the interpreter and rpath in one patchelf call yields a binary that
-    # segfaults on start, so split it in two. Drop once nixpkgs#581673 lands.
-    anydesk = prev.anydesk.overrideAttrs (old: {
-      src = final.fetchurl {
-        inherit (old.src) url;
-        hash = "sha256-zS5P2eyTHZY7cBW8mQ2Q6M0lXcx9VZZTtpG3Bb6u7IQ=";
-      };
-      postFixup =
-        let
-          setInterpreter = "--set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker)";
-        in
-        builtins.replaceStrings
-          [ "${setInterpreter} \\\n" "wrapProgram $out/bin/anydesk" ]
-          [ "" "patchelf ${setInterpreter} $out/bin/anydesk\n\nwrapProgram $out/bin/anydesk" ]
-          old.postFixup;
-    });
 
     # 0.8.2 regressed Steam popup/context menus (open then instantly dismiss).
     # Pin to 0.8.1 until upstream lands a fix. cargoDeps must be rebuilt alongside

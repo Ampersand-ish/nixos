@@ -8,6 +8,7 @@
     "home-manager": "github:nix-community/home-manager",
     "import-tree": "github:vic/import-tree",
     "lanzaboote": "github:nix-community/lanzaboote/v1.1.0",
+    "mitcad": "https://github.com/mitcad/Mitcad/releases/download/{tag}/Mitcad-{version}-x86_64.AppImage",
     "niri-flake": "github:sodiboo/niri-flake",
     "niri-spicy-src": "github:losnoco/niri/spicy-main",
     "nix-cachyos-kernel": "github:xddxdd/nix-cachyos-kernel/release",
@@ -15,20 +16,22 @@
     "nixos-hardware": "github:NixOS/nixos-hardware",
     "nixpkgs": "github:NixOS/nixpkgs/nixos-unstable",
     "nixpkgs-zotero": "github:NixOS/nixpkgs/545c226a9af7f59fba5c3873f7c6a65e014c8f5f",
-    "noctalia-shell": "github:noctalia-dev/noctalia-shell",
+    "noctalia-shell": "github:noctalia-dev/noctalia",
+    "savage-wind": "https://github.com/Revivedx/SavageWindRecomp/releases/download/{tag}/Savage_Wind-{version}-{stage}.{n}-x86_64.AppImage",
     "smithay-spicy-src": "github:losnoco/smithay/spicy-master",
     "solidcraft": "github:tangency-labs/solidcraft/v0.45.0",
     "sops-nix": "github:Mic92/sops-nix",
     "stylix": "github:nix-community/stylix",
-    "tack": "github:manic-systems/tack/v2.0.0"
+    "tack": "github:manic-systems/tack/v2.0.0",
+    "triforce": "https://git.triforceproject.com/triforce/downloads/releases/download/{tag}/Triforce-{tag}-x86_64.AppImage"
   },
   "cachyos-settings": {
     "type": "github",
     "owner": "Daaboulex",
     "repo": "cachyos-settings-nix",
-    "rev": "13b8a6ea816132b571a4754fefdcc57429d1c1c8",
-    "narHash": "sha256-ej2RD0RoyDbYeRSmPvTdjDbFzsmuhY3FRbtFxLH6L6Q=",
-    "lastModified": 1795350155,
+    "rev": "c8363fe0e40971395962a7d611494a9876395da9",
+    "narHash": "sha256-b28GL+AtIpPIbL81G60EHyaQGAPihAAbhu9uRekUR5U=",
+    "lastModified": 1795957326,
     "public": true
   },
   "danksearch": {
@@ -44,9 +47,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "disko",
-    "rev": "44761d4f745b95e037458a0e57133c5700c8e320",
-    "narHash": "sha256-D35n2Q2v1KrlF9LS/pFl8Z3EBMJW6qvPw5q4HMbXXLg=",
-    "lastModified": 1795168368,
+    "rev": "b4b178f363e2e301a6137d734414b1c0182690aa",
+    "narHash": "sha256-D95UsazXHYGv3cCKoiKAdkWttY+IewbtrCy1IB/b7rQ=",
+    "lastModified": 1796026689,
     "public": true
   },
   "dms": {
@@ -62,18 +65,18 @@
     "type": "github",
     "owner": "hercules-ci",
     "repo": "flake-parts",
-    "rev": "ea2630b7470978622c7689a1ff75d2b389175399",
-    "narHash": "sha256-V1h85lUaJBQoHFrB2vpXZOE0Ju1MYSnIpsehoVZYlDo=",
-    "lastModified": 1793576659,
+    "rev": "63bf28d1422cb81de4e64a29cb4c7b92ca5d97fc",
+    "narHash": "sha256-Ljl9I/IJyDOIfWQtXod8f81JnDgc4HoveQrobekrtX4=",
+    "lastModified": 1796169493,
     "public": true
   },
   "home-manager": {
     "type": "github",
     "owner": "nix-community",
     "repo": "home-manager",
-    "rev": "03885bcd0b477bdecebebc57b213b0f8f0826d51",
-    "narHash": "sha256-RtgZbV+4BDtJqMImbiPJri3fmVDbCbrz/B0cuPQUJQY=",
-    "lastModified": 1795340038,
+    "rev": "143473a3f5ea6e53c3b3160ea2fa1bf0d57c2440",
+    "narHash": "sha256-9a7gXi6n3D0sDrTLAxe7nPuGnORAJLEUD5RdYAnQaIs=",
+    "lastModified": 1796230872,
     "public": true
   },
   "import-tree": {
@@ -93,6 +96,14 @@
     "narHash": "sha256-hqijVSEETttmo8Okql9/LG0Ua34hdciKW1a5zzlj8mU=",
     "lastModified": 1782141370,
     "public": true
+  },
+  "mitcad": {
+    "type": "fixed",
+    "url": "https://github.com/mitcad/Mitcad/releases/download/v0.79.0/Mitcad-0.79.0-x86_64.AppImage",
+    "sha256": "sha256-kEVm8i8klk+9LcHzjW2Nbe2T661GKxOcRZDWRk22ifw=",
+    "unpack": "file",
+    "tag": "v0.79.0",
+    "version": "0.79.0"
   },
   "niri-flake": {
     "type": "github",
@@ -120,9 +131,9 @@
     "type": "github",
     "owner": "xddxdd",
     "repo": "nix-cachyos-kernel",
-    "rev": "3547834022c7faca65918abbd8645c855d20cc35",
-    "narHash": "sha256-ofoSHbSWiP+muOkvTD/moBIAwYeo2m4rQoAGLaW34IA=",
-    "lastModified": 1795299643,
+    "rev": "c456a529bb2c3af6540257dbb1e56228dd5bdaeb",
+    "narHash": "sha256-RSruHcAbQRgHemTtvEZA18XRn2sk4aFa7SwTJaT0C/c=",
+    "lastModified": 1796222259,
     "public": true
   },
   "nix-proton-cachyos": {
@@ -138,19 +149,34 @@
     "type": "github",
     "owner": "NixOS",
     "repo": "nixos-hardware",
-    "rev": "33475966110df258f52d05ec4d4cd6394637cbb9",
-    "narHash": "sha256-glQAHvZGgBVjzGIWgIZYSf3X10gvtO2LPR4rtyP/Soc=",
-    "lastModified": 1795018746,
+    "rev": "274a526859231d19c0de183ffb3b97857461b6c8",
+    "narHash": "sha256-StunNPOxevK93m78TUXd9/29ICxojoQiyM+wOK4g+wo=",
+    "lastModified": 1796139414,
     "public": true
   },
   "nixpkgs": {
     "type": "github",
     "owner": "NixOS",
     "repo": "nixpkgs",
-    "rev": "2786a2a72088ecf32aea5b3ec52099e6a7cff78f",
-    "narHash": "sha256-f/VVvxf5RsQgWVhUtefoca5ktVg0DA2bnkMOcmSnozo=",
-    "lastModified": 1795234589,
-    "public": true
+    "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+    "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
+    "lastModified": 1796087880,
+    "public": true,
+    "patched": {
+      "path": "/nix/store/v71h56j5d0lqdwdrxw47qwspndaffrnf-source",
+      "narHash": "sha256-kE3pKXPqV6kGho9NuSaW/C73mTH1UK91xm46tZFToHg=",
+      "lastModified": 1796087880,
+      "patches": [
+        {
+          "source": "https://github.com/NixOS/nixpkgs/pull/581673",
+          "url": "https://github.com/NixOS/nixpkgs/pull/581673",
+          "file": "patches/nixpkgs/pr-581673.patch",
+          "sha256": "f29279fdec1fc71cf8318b4628737dafdb239b2a600a882c81de120cb6e50574",
+          "head": "b66b7a99e16599c490b68dd6333176b8197520a0"
+        }
+      ],
+      "diff": "f2857dd67b0eaf8c375b2591082046af47d1ae5e3c447802946ff39ee6fa0fad"
+    }
   },
   "nixpkgs-zotero": {
     "type": "github",
@@ -164,11 +190,19 @@
   "noctalia-shell": {
     "type": "github",
     "owner": "noctalia-dev",
-    "repo": "noctalia-shell",
-    "rev": "d919a14952e308d5bbc2d01c81362f8fbad371f4",
-    "narHash": "sha256-sOgG1glepNVg7W/0W+AcxdfKwrc0WxNvS1p95mx6bn0=",
-    "lastModified": 1795324757,
+    "repo": "noctalia",
+    "rev": "58c4cb1ccd21eb2b6a45be148c2b2eb01cdb9918",
+    "narHash": "sha256-yw0am8FzZADZIeng2YbZjTMTGRlWPS9VujbDQBsHEFw=",
+    "lastModified": 1796251508,
     "public": true
+  },
+  "savage-wind": {
+    "type": "fixed",
+    "url": "https://github.com/Revivedx/SavageWindRecomp/releases/download/v0.7.0-beta.1/Savage_Wind-0.7.0-beta.1-x86_64.AppImage",
+    "sha256": "sha256-Admtzyx2hXnHNHZha5aWHaXmlQfNpXoWZ9WIvlTFpFk=",
+    "unpack": "file",
+    "tag": "v0.7.0-beta.1",
+    "version": "0.7.0"
   },
   "smithay-spicy-src": {
     "type": "github",
@@ -196,18 +230,18 @@
     "type": "github",
     "owner": "Mic92",
     "repo": "sops-nix",
-    "rev": "7c637afdccdf9bcf35c4a2d67b58a77c1fd843a4",
-    "narHash": "sha256-Y28AMB8lyKjASdJ0BVsR2AqR1cUsVuo8RVVpzHoECho=",
-    "lastModified": 1794866654,
+    "rev": "d5abe5e53200ad48254e8e6bd95e6cef94e66577",
+    "narHash": "sha256-2p8/wnENYHU2Z79Ir/rpq+V1sMI9mSD6xGAlvlbVBUY=",
+    "lastModified": 1795471345,
     "public": true
   },
   "stylix": {
     "type": "github",
     "owner": "nix-community",
     "repo": "stylix",
-    "rev": "44aafe27b8b3427201dd53c6a464c196b6a956dd",
-    "narHash": "sha256-u9VYWK6f9T8ZuMliRvX4LUuvJ/k5+6M5y35cZgsyJ8A=",
-    "lastModified": 1795038909,
+    "rev": "3482216365d1a373c31b5d500a8671ff78f66a10",
+    "narHash": "sha256-Mv2wmGmur+kkEF3WdSfqrwrraAbRTnYjMPKVoWHpLd8=",
+    "lastModified": 1795894783,
     "public": true
   },
   "tack": {
@@ -218,5 +252,13 @@
     "narHash": "sha256-CUECELH3ty3Imlmbt88IC+ZkUxHPyd3FHuN9WWG4P+c=",
     "lastModified": 1795730888,
     "public": true
+  },
+  "triforce": {
+    "type": "fixed",
+    "url": "https://git.triforceproject.com/triforce/downloads/releases/download/v0.9.1/Triforce-v0.9.1-x86_64.AppImage",
+    "sha256": "sha256-gn4ZSVqz6pRFBbIyqrKhl9XCiIkWn6fnSgJHYMdwMMg=",
+    "unpack": "file",
+    "tag": "v0.9.1",
+    "version": "0.9.1"
   }
 }
