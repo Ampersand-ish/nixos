@@ -9,19 +9,6 @@
       programs.dconf.enable = true;
       services.gnome.sushi.enable = true;
       services.accounts-daemon.enable = true;
-      environment.systemPackages = with pkgs; [
-        nautilus
-        file-roller
-        gnome-text-editor
-        gnome-calculator
-        gnome-disk-utility
-        baobab
-        snapshot
-        showtime
-        decibels
-        simple-scan
-        ffmpegthumbnailer
-        adwaita-icon-theme
-      ];
+      environment.systemPackages = (import ../../packages.nix pkgs).system.gnome-services;
     };
 }

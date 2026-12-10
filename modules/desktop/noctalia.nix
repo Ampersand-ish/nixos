@@ -13,17 +13,7 @@
         checkConfig = true;
         settings = ../../home/noctalia/config.toml;
       };
-      home.packages = with pkgs; [
-        ddcutil
-        brightnessctl
-        wl-clipboard
-        wl-mirror
-        matugen
-        awww
-        drm_info
-        cliphist
-        satty
-      ];
+      home.packages = (import ../../packages.nix pkgs).home.noctalia;
       stylix.targets.noctalia.enable = false;
       stylix.targets.noctalia-shell.enable = false;
     };

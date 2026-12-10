@@ -14,12 +14,7 @@
         wayland.enable = true;
         package = pkgs.kdePackages.sddm;
         theme = qylock.themeName;
-        extraPackages = with pkgs.kdePackages; [
-          qtsvg
-          qt5compat # Qt5Compat.GraphicalEffects used by Main.qml
-          qtdeclarative # Qt.labs.folderlistmodel
-          qtmultimedia # video background (bg.mp4)
-        ];
+        extraPackages = (import ../../packages.nix pkgs).extra.sddm;
       };
       services.displayManager.defaultSession = "niri";
       environment.systemPackages = [ qylock ];

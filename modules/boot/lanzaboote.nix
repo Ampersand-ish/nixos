@@ -18,9 +18,6 @@
         configurationLimit = 8;
       };
 
-      environment.systemPackages = with pkgs; [
-        sbctl
-        efibootmgr
-      ];
+      environment.systemPackages = (import ../../packages.nix pkgs).system.lanzaboote;
     };
 }

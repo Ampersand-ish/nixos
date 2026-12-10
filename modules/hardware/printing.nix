@@ -5,7 +5,7 @@
     {
       services.printing = {
         enable = true;
-        drivers = with pkgs; [ gutenprint ];
+        drivers = (import ../../packages.nix pkgs).extra.printing;
       };
       hardware.sane.enable = true;
     };

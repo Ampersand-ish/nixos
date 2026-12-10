@@ -1,18 +1,9 @@
-# Office suite and GNOME desktop utilities.
+# App group "office". The package list is home.office in packages.nix.
 { ... }:
 {
   flake.modules.homeManager.pkgs-office =
     { pkgs, ... }:
     {
-      home.packages = with pkgs; [
-        libreoffice # `libreoffice-fresh` is now a deprecation alias of libreoffice-stable
-        gnome-calculator
-        gnome-text-editor
-        file-roller
-        baobab
-        simple-scan
-        gnome-disk-utility
-        nautilus
-      ];
+      home.packages = (import ../../../packages.nix pkgs).home.office;
     };
 }

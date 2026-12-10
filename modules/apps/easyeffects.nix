@@ -6,10 +6,6 @@
     {
       services.easyeffects.enable = true;
       desktop.outOfStore.easyeffects = "home/easyeffects";
-      home.packages = with pkgs; [
-        calf
-        lsp-plugins
-        zam-plugins
-      ];
+      home.packages = (import ../../packages.nix pkgs).home.easyeffects;
     };
 }

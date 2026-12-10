@@ -6,21 +6,7 @@
   flake.modules.homeManager.neovim =
     { pkgs, ... }:
     {
-      home.packages = with pkgs; [
-        neovim
-        # LazyVim / Mason helpers and language servers used by the config
-        gcc
-        gnumake
-        ripgrep
-        fd
-        lazygit
-        lua-language-server
-        stylua
-        tinymist
-        typst
-        nodejs
-        tree-sitter
-      ];
+      home.packages = (import ../../packages.nix pkgs).home.neovim;
       desktop.outOfStore.nvim = "home/nvim";
       home.sessionVariables = {
         EDITOR = "nvim";

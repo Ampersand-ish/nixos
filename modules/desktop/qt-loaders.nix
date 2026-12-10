@@ -31,13 +31,8 @@
       # NixOS-side only: HM (gtk-qt.nix) owns platformTheme/style, so leave those null here.
       qt.enable = true;
 
-      environment.systemPackages = with pkgs; [
-        kdePackages.qtsvg
-        libsForQt5.qtsvg
-        librsvg
-      ];
+      environment.systemPackages = (import ../../packages.nix pkgs).system.qt-loaders;
 
-      environment.sessionVariables.GDK_PIXBUF_MODULE_FILE =
-        "${gdk-pixbuf-loaders}/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache";
+      environment.sessionVariables.GDK_PIXBUF_MODULE_FILE = "${gdk-pixbuf-loaders}/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache";
     };
 }

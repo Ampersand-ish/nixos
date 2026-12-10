@@ -14,10 +14,6 @@
         pulse.enable = true;
         wireplumber.enable = true;
       };
-      environment.systemPackages = with pkgs; [
-        alsa-utils
-        pavucontrol
-        pipewire.jack # pw-jack wrapper
-      ];
+      environment.systemPackages = (import ../../packages.nix pkgs).system.audio;
     };
 }

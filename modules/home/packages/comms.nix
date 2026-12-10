@@ -1,12 +1,9 @@
-# Communication and file transfer apps (chrome, cloud sync, remmina, kdeconnect live in their own aspects).
+# App group "comms". The package list is home.comms in packages.nix.
 { ... }:
 {
   flake.modules.homeManager.pkgs-comms =
     { pkgs, ... }:
     {
-      home.packages = with pkgs; [
-        vesktop
-        fragments
-      ];
+      home.packages = (import ../../../packages.nix pkgs).home.comms;
     };
 }

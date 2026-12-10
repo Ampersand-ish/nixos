@@ -48,11 +48,6 @@
       # LazyVim/Mason and other prebuilt binaries need a dynamic loader.
       programs.nix-ld.enable = true;
 
-      environment.systemPackages = with pkgs; [
-        git
-        nixfmt
-        nix-output-monitor
-        nvd
-      ];
+      environment.systemPackages = (import ../../packages.nix pkgs).system.nix;
     };
 }

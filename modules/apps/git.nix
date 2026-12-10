@@ -37,9 +37,6 @@
         };
       };
 
-      home.packages = with pkgs; [
-        git-graph
-        meld
-      ];
+      home.packages = (import ../../packages.nix pkgs).home.git;
     };
 }

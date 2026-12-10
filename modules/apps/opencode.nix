@@ -4,7 +4,7 @@
   flake.modules.homeManager.opencode =
     { pkgs, ... }:
     {
-      home.packages = [ pkgs.opencode ];
+      home.packages = (import ../../packages.nix pkgs).home.opencode;
       desktop.outOfStore.opencode = "home/opencode";
     };
 }

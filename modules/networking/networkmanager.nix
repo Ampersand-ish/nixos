@@ -9,20 +9,13 @@
         enable = true;
         dns = "systemd-resolved";
         wifi.backend = "wpa_supplicant";
-        plugins = with pkgs; [
-          networkmanager-openconnect
-          networkmanager-l2tp
-          networkmanager-openvpn
-          networkmanager-strongswan
-        ];
+        plugins = (import ../../packages.nix pkgs).extra.networkmanager-plugins;
       };
 
       services.resolved.enable = true;
       networking.modemmanager.enable = true;
       hardware.usb-modeswitch.enable = true;
 
-      environment.systemPackages = with pkgs; [
-        openconnect
-      ];
+      environment.systemPackages = (import ../../packages.nix pkgs).system.networkmanager;
     };
 }

@@ -70,10 +70,6 @@
         requiredBy = [ "systemd-suspend-then-hibernate.service" ];
       };
 
-      environment.systemPackages = with pkgs; [
-        nvtopPackages.nvidia
-        libva-utils
-        vulkan-tools
-      ];
+      environment.systemPackages = (import ../../packages.nix pkgs).system.nvidia;
     };
 }

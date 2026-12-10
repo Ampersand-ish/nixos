@@ -6,10 +6,7 @@
     {
       xdg.portal = {
         enable = true;
-        extraPortals = with pkgs; [
-          xdg-desktop-portal-gtk
-          xdg-desktop-portal-gnome
-        ];
+        extraPortals = (import ../../packages.nix pkgs).extra.portals;
         config.niri = {
           default = [ "gtk" ];
           "org.freedesktop.impl.portal.ScreenCast" = [ "gnome" ];

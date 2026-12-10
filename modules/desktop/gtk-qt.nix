@@ -73,9 +73,6 @@
         };
       };
 
-      home.packages = with pkgs; [
-        nwg-look
-        capitaine-cursors
-      ];
+      home.packages = (import ../../packages.nix pkgs).home.gtk-qt;
     };
 }

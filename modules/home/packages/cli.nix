@@ -1,20 +1,9 @@
-# Command-line utilities (bat/btop/fzf/zoxide/eza/ripgrep/fastfetch/oh-my-posh come from apps/shell.nix).
+# App group "cli". The package list is home.cli in packages.nix.
 { ... }:
 {
   flake.modules.homeManager.pkgs-cli =
     { pkgs, ... }:
     {
-      home.packages = with pkgs; [
-        glances
-        resources
-        duf
-        tree
-        rsync
-        pv
-        unzip
-        unrar
-        wget
-        libqalculate
-      ];
+      home.packages = (import ../../../packages.nix pkgs).home.cli;
     };
 }

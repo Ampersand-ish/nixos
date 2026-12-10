@@ -9,9 +9,10 @@ let
   };
   # Source packages: a tack pin of type "fetch" holds the source tree. A branch
   # has no version number, so the version names the locked commit.
+  shortRev = name: builtins.substring 0 7 inputs._meta.${name}.rev;
   sourcePin = name: {
     src = inputs.${name};
-    version = "0-unstable-${builtins.substring 0 7 inputs._meta.${name}.rev}";
+    version = "0-unstable-${shortRev name}";
   };
 in
 {
@@ -24,6 +25,11 @@ in
     sddm-theme-qylock = final.callPackage ../../pkgs/sddm-theme-qylock/package.nix (
       sourcePin "qylock-src"
     );
+    bebas-neue = final.callPackage ../../pkgs/bebas-neue/package.nix {
+      src = inputs.bebas-neue-src;
+      version = "2.000-unstable-${shortRev "bebas-neue-src"}";
+    };
+    aptos-fonts = final.callPackage ../../pkgs/aptos-fonts/package.nix { src = inputs.aptos-fonts; };
     savage-wind = final.callPackage ../../pkgs/savage-wind/package.nix (appimagePin "savage-wind");
     triforce = final.callPackage ../../pkgs/triforce/package.nix (appimagePin "triforce");
     mitcad = final.callPackage ../../pkgs/mitcad/package.nix (appimagePin "mitcad");
@@ -120,7 +126,17 @@ in
     in
     {
       packages = {
-        inherit (ours) niri-spicy sddm-theme-field sddm-theme-qylock savage-wind triforce mitcad solidcraft;
+        inherit (ours)
+          niri-spicy
+          sddm-theme-field
+          sddm-theme-qylock
+          bebas-neue
+          aptos-fonts
+          savage-wind
+          triforce
+          mitcad
+          solidcraft
+          ;
       };
     };
 }

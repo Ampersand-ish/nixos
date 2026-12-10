@@ -26,7 +26,7 @@
       };
 
       config = lib.mkIf cfg.enable {
-        home.packages = [ pkgs.argyllcms ];
+        home.packages = (import ../../packages.nix pkgs).home.icc;
 
         systemd.user.services.laptop-icc = {
           Unit = {

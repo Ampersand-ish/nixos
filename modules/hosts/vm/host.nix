@@ -44,10 +44,7 @@
             };
 
             # virgl only offers OpenGL 4.2 and ghostty needs 4.3 -> a fallback terminal for the VM.
-            environment.systemPackages = [
-              pkgs.foot
-              pkgs.firefox
-            ];
+            environment.systemPackages = (import ../../../packages.nix pkgs).system.vm;
 
             # No sops in the VM: static password. sshd + port-forward for debugging from the host.
             users.users.ampersand.initialPassword = "vm";

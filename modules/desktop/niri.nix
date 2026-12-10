@@ -14,10 +14,7 @@
       niri-flake.cache.enable = false; # substituters are managed centrally in system/nix.nix
       # noctalia provides the polkit agent; disable niri-flake's KDE agent.
       systemd.user.services.niri-flake-polkit.enable = false;
-      environment.systemPackages = with pkgs; [
-        xwayland-satellite
-        wl-clipboard
-      ];
+      environment.systemPackages = (import ../../packages.nix pkgs).system.niri;
     };
 
   flake.modules.homeManager.niri =

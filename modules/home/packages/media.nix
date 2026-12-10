@@ -1,27 +1,9 @@
-# Media players, codecs and colour tools (mpv/easyeffects and their plugins live in their own aspects).
+# App group "media". The package list is home.media in packages.nix.
 { ... }:
 {
   flake.modules.homeManager.pkgs-media =
     { pkgs, ... }:
     {
-      home.packages = with pkgs; [
-        vlc
-        spotify
-        android-mic
-        android-tools # adb, for AndroidMic's USB connection mode
-        handbrake
-        ffmpegthumbnailer
-        chromaprint
-        libdvdcss
-        libopenraw
-        argyllcms
-        ddcutil
-        pavucontrol
-        showtime
-        decibels
-        snapshot
-        loupe
-        papers
-      ];
+      home.packages = (import ../../../packages.nix pkgs).home.media;
     };
 }

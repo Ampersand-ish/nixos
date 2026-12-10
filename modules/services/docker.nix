@@ -7,6 +7,6 @@
         enable = true;
         enableOnBoot = false; # socket-activated, as on CachyOS
       };
-      environment.systemPackages = with pkgs; [ docker-compose ];
+      environment.systemPackages = (import ../../packages.nix pkgs).system.docker;
     };
 }

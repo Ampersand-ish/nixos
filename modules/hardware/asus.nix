@@ -34,9 +34,6 @@
 
       services.switcherooControl.enable = true;
 
-      environment.systemPackages = with pkgs; [
-        asusctl
-        supergfxctl
-      ];
+      environment.systemPackages = (import ../../packages.nix pkgs).system.asus;
     };
 }

@@ -9,7 +9,7 @@
       ...
     }:
     {
-      home.packages = [ pkgs.cantata ];
+      home.packages = (import ../../packages.nix pkgs).home.mpd;
 
       # mpd-mpris starts at login and holds a connection, so MPD runs from login on
       # (startWhenNeeded below stays, but is effectively moot with MPRIS enabled).

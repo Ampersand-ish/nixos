@@ -21,7 +21,7 @@
         owner = config.users.users.ampersand.name;
       };
 
-      environment.systemPackages = [ pkgs.rclone ];
+      environment.systemPackages = (import ../../packages.nix pkgs).system.rclone-mega;
 
       fileSystems."/mnt/mega" = {
         device = "mega:MEGA";

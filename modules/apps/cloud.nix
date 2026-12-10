@@ -5,12 +5,7 @@
   flake.modules.homeManager.cloud =
     { pkgs, ... }:
     {
-      home.packages = with pkgs; [
-        anydesk
-        megasync
-        rclone
-        sshfs
-      ];
+      home.packages = (import ../../packages.nix pkgs).home.cloud;
 
       desktop.outOfStore.rclone = "home/rclone";
     };
