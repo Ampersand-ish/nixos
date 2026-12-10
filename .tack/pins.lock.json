@@ -1,5 +1,7 @@
 {
   "$declared": {
+    "aptos-fonts": "https://download.microsoft.com/download/8/6/0/860a94fa-7feb-44ef-ac79-c072d9113d69/Microsoft%20Aptos%20Fonts.zip",
+    "bebas-neue-src": "github:dharmatype/Bebas-Neue",
     "cachyos-settings": "github:Daaboulex/cachyos-settings-nix",
     "danksearch": "github:AvengeMedia/danksearch",
     "disko": "github:nix-community/disko",
@@ -7,7 +9,7 @@
     "flake-parts": "github:hercules-ci/flake-parts",
     "home-manager": "github:nix-community/home-manager",
     "import-tree": "github:vic/import-tree",
-    "lanzaboote": "github:nix-community/lanzaboote/v1.1.0",
+    "lanzaboote": "github:nix-community/lanzaboote",
     "mitcad": "https://github.com/mitcad/Mitcad/releases/download/{tag}/Mitcad-{version}-x86_64.AppImage",
     "niri-flake": "github:sodiboo/niri-flake",
     "niri-spicy-src": "github:losnoco/niri/spicy-main",
@@ -15,23 +17,42 @@
     "nix-proton-cachyos": "github:kimjongbing/nix-proton-cachyos",
     "nixos-hardware": "github:NixOS/nixos-hardware",
     "nixpkgs": "github:NixOS/nixpkgs/nixos-unstable",
-    "nixpkgs-zotero": "github:NixOS/nixpkgs/545c226a9af7f59fba5c3873f7c6a65e014c8f5f",
     "noctalia-shell": "github:noctalia-dev/noctalia",
+    "qylock-src": "github:Darkkal44/qylock",
     "savage-wind": "https://github.com/Revivedx/SavageWindRecomp/releases/download/{tag}/Savage_Wind-{version}-{stage}.{n}-x86_64.AppImage",
     "smithay-spicy-src": "github:losnoco/smithay/spicy-master",
-    "solidcraft": "github:tangency-labs/solidcraft/v0.45.0",
+    "solidcraft": "https://github.com/tangency-labs/solidcraft/releases/download/{tag}/solidcraft-{version}-linux-x86_64.AppImage",
     "sops-nix": "github:Mic92/sops-nix",
     "stylix": "github:nix-community/stylix",
-    "tack": "github:manic-systems/tack/v2.0.0",
+    "tack": "github:manic-systems/tack",
     "triforce": "https://git.triforceproject.com/triforce/downloads/releases/download/{tag}/Triforce-{tag}-x86_64.AppImage"
+  },
+  "aptos-fonts": {
+    "type": "fixed",
+    "url": "https://download.microsoft.com/download/8/6/0/860a94fa-7feb-44ef-ac79-c072d9113d69/Microsoft%20Aptos%20Fonts.zip",
+    "sha256": "sha256-ZSj9Eg5xmp+YXpQhTspoh9FlO4hFaRankqYwsC6VsCU=",
+    "unpack": "file"
+  },
+  "bebas-neue-src": {
+    "type": "github",
+    "owner": "dharmatype",
+    "repo": "Bebas-Neue",
+    "rev": "46e72cec95ee599f72c0de4a12cfe64828949236",
+    "narHash": "sha256-dtllW1h2yxklwh7dztWeMbIfBGWllMt15S1fZO1YJUs=",
+    "lastModified": 1656894700,
+    "archive": {
+      "hash": "sha256-VJ9kIfXtZ8Mca2lVPVVagBCAmgCjUIPzVz+nnQbhx4s=",
+      "outHash": "sha256-Gxku1GXf9HtkpjjirmsCd+TA2jkzzQ+SoLZSXJDEPek="
+    },
+    "public": true
   },
   "cachyos-settings": {
     "type": "github",
     "owner": "Daaboulex",
     "repo": "cachyos-settings-nix",
-    "rev": "c8363fe0e40971395962a7d611494a9876395da9",
-    "narHash": "sha256-b28GL+AtIpPIbL81G60EHyaQGAPihAAbhu9uRekUR5U=",
-    "lastModified": 1795957326,
+    "rev": "b8a2462699c5e26e4c41d3fa0258018e0510abc0",
+    "narHash": "sha256-YCvtBdn/uZOxMkLzcUxiJ3XtNb6z6in223F0FUmdYLE=",
+    "lastModified": 1796562025,
     "public": true
   },
   "danksearch": {
@@ -74,9 +95,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "home-manager",
-    "rev": "143473a3f5ea6e53c3b3160ea2fa1bf0d57c2440",
-    "narHash": "sha256-9a7gXi6n3D0sDrTLAxe7nPuGnORAJLEUD5RdYAnQaIs=",
-    "lastModified": 1796230872,
+    "rev": "b477e688fdb29844e805cc87dd2417875fbdb853",
+    "narHash": "sha256-oTnQZxyHhr3Gi29Qv6jkeM8pAI1H3qezzf3M7te2+pQ=",
+    "lastModified": 1796619730,
     "public": true
   },
   "import-tree": {
@@ -92,18 +113,20 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "lanzaboote",
-    "rev": "7c9a54a7f87b4539ddbd8bda09a8a5f5f9361aa9",
-    "narHash": "sha256-hqijVSEETttmo8Okql9/LG0Ua34hdciKW1a5zzlj8mU=",
-    "lastModified": 1782141370,
-    "public": true
+    "rev": "c1c5edd31802d181c8aa2c71588995d93425d650",
+    "narHash": "sha256-sr4Kfp6yaXUeyKL6n0Y8/ElcR3momIRC20HFc+LF22s=",
+    "lastModified": 1790423250,
+    "public": true,
+    "tag": "v1.2.0",
+    "version": "1.2.0"
   },
   "mitcad": {
     "type": "fixed",
-    "url": "https://github.com/mitcad/Mitcad/releases/download/v0.79.0/Mitcad-0.79.0-x86_64.AppImage",
-    "sha256": "sha256-kEVm8i8klk+9LcHzjW2Nbe2T661GKxOcRZDWRk22ifw=",
+    "url": "https://github.com/mitcad/Mitcad/releases/download/v0.86.0/Mitcad-0.86.0-x86_64.AppImage",
+    "sha256": "sha256-JpCdZ0BmCbm2IfCMP3CYVYWAjYpY1pcFydR1OMwsxuQ=",
     "unpack": "file",
-    "tag": "v0.79.0",
-    "version": "0.79.0"
+    "tag": "v0.86.0",
+    "version": "0.86.0"
   },
   "niri-flake": {
     "type": "github",
@@ -131,9 +154,9 @@
     "type": "github",
     "owner": "xddxdd",
     "repo": "nix-cachyos-kernel",
-    "rev": "c456a529bb2c3af6540257dbb1e56228dd5bdaeb",
-    "narHash": "sha256-RSruHcAbQRgHemTtvEZA18XRn2sk4aFa7SwTJaT0C/c=",
-    "lastModified": 1796222259,
+    "rev": "f1f1afcb06e6b9bb4cbda17dc00450a29f74af2f",
+    "narHash": "sha256-9gLehG6zDSVmPszX+BZCTvOIrLkd9htHNTCQiqBMgPs=",
+    "lastModified": 1796626300,
     "public": true
   },
   "nix-proton-cachyos": {
@@ -149,9 +172,9 @@
     "type": "github",
     "owner": "NixOS",
     "repo": "nixos-hardware",
-    "rev": "274a526859231d19c0de183ffb3b97857461b6c8",
-    "narHash": "sha256-StunNPOxevK93m78TUXd9/29ICxojoQiyM+wOK4g+wo=",
-    "lastModified": 1796139414,
+    "rev": "14eac95b1e36fede3d2c7e4f4c659b2ceb5307c1",
+    "narHash": "sha256-Dk0+iKrFuEIWe8OwbFun2M5pZ5+ddsqcqAa0bO6/alk=",
+    "lastModified": 1796585350,
     "public": true
   },
   "nixpkgs": {
@@ -178,22 +201,26 @@
       "diff": "f2857dd67b0eaf8c375b2591082046af47d1ae5e3c447802946ff39ee6fa0fad"
     }
   },
-  "nixpkgs-zotero": {
-    "type": "github",
-    "owner": "NixOS",
-    "repo": "nixpkgs",
-    "rev": "545c226a9af7f59fba5c3873f7c6a65e014c8f5f",
-    "narHash": "sha256-/pAz2XfqHS//WRn2xRjoqes7Z92qZ0Q1gufZZ3PtuwA=",
-    "lastModified": 1790505892,
-    "public": true
-  },
   "noctalia-shell": {
     "type": "github",
     "owner": "noctalia-dev",
     "repo": "noctalia",
-    "rev": "58c4cb1ccd21eb2b6a45be148c2b2eb01cdb9918",
-    "narHash": "sha256-yw0am8FzZADZIeng2YbZjTMTGRlWPS9VujbDQBsHEFw=",
-    "lastModified": 1796251508,
+    "rev": "47ef2e9ae97a0b73c09880f5ecc938561cc041b7",
+    "narHash": "sha256-sSuqGMDZ7WjX9KOfADxs2nY2CL+Ggw5a1dxJVHcpuEM=",
+    "lastModified": 1796659562,
+    "public": true
+  },
+  "qylock-src": {
+    "type": "github",
+    "owner": "Darkkal44",
+    "repo": "qylock",
+    "rev": "4bf1400a0383695fb6d3e12b28c35f996a3db9a4",
+    "narHash": "sha256-Wkcg1iyJQYo5UmrLfb6XxI7U6an4TUH+MdVY96EHeGA=",
+    "lastModified": 1796301849,
+    "archive": {
+      "hash": "sha256-bp1PotKUc3g2YwDqL9PSZ5n6ZbX0qiRS7+wFPx9eDtQ=",
+      "outHash": "sha256-Mfu9046g8BYWdXhIM/Bam4ZO7D4hFcWht74J/gZ8Q9I="
+    },
     "public": true
   },
   "savage-wind": {
@@ -218,30 +245,29 @@
     "public": true
   },
   "solidcraft": {
-    "type": "github",
-    "owner": "tangency-labs",
-    "repo": "solidcraft",
-    "rev": "e8ce12ef78fe76281a04b7242a9ce059ff7d5067",
-    "narHash": "sha256-Y21eszk5TuK8JBSH55AccEpAhRtafAj8hCsUrIA0hT4=",
-    "lastModified": 1795117925,
-    "public": true
+    "type": "fixed",
+    "url": "https://github.com/tangency-labs/solidcraft/releases/download/v0.60.2/solidcraft-0.60.2-linux-x86_64.AppImage",
+    "sha256": "sha256-BXUBF4nDkbm/9o3EebBF5cn18guWbfhkotok6FAo2Cc=",
+    "unpack": "file",
+    "tag": "v0.60.2",
+    "version": "0.60.2"
   },
   "sops-nix": {
     "type": "github",
     "owner": "Mic92",
     "repo": "sops-nix",
-    "rev": "d5abe5e53200ad48254e8e6bd95e6cef94e66577",
-    "narHash": "sha256-2p8/wnENYHU2Z79Ir/rpq+V1sMI9mSD6xGAlvlbVBUY=",
-    "lastModified": 1795471345,
+    "rev": "c60841d57ffe90c58b845298e873b63cca15afdd",
+    "narHash": "sha256-FvrkC+tXHYwaAMUzBfKDwbQIvxBHfwhRmUEOt8Tr8gc=",
+    "lastModified": 1796436265,
     "public": true
   },
   "stylix": {
     "type": "github",
     "owner": "nix-community",
     "repo": "stylix",
-    "rev": "3482216365d1a373c31b5d500a8671ff78f66a10",
-    "narHash": "sha256-Mv2wmGmur+kkEF3WdSfqrwrraAbRTnYjMPKVoWHpLd8=",
-    "lastModified": 1795894783,
+    "rev": "2cb86ec704362b44bac4e3659af05f0b7c875217",
+    "narHash": "sha256-EL5vU9eD5SHjqjgd7XnTiAUGw2YQWBXVftq3Q709tFw=",
+    "lastModified": 1796333424,
     "public": true
   },
   "tack": {
@@ -251,14 +277,16 @@
     "rev": "393ed432b3321a44a87e8a588552b51d5dad8f6e",
     "narHash": "sha256-CUECELH3ty3Imlmbt88IC+ZkUxHPyd3FHuN9WWG4P+c=",
     "lastModified": 1795730888,
-    "public": true
+    "public": true,
+    "tag": "v2.0.0",
+    "version": "2.0.0"
   },
   "triforce": {
     "type": "fixed",
-    "url": "https://git.triforceproject.com/triforce/downloads/releases/download/v0.9.1/Triforce-v0.9.1-x86_64.AppImage",
-    "sha256": "sha256-gn4ZSVqz6pRFBbIyqrKhl9XCiIkWn6fnSgJHYMdwMMg=",
+    "url": "https://git.triforceproject.com/triforce/downloads/releases/download/v0.9.3.1/Triforce-v0.9.3.1-x86_64.AppImage",
+    "sha256": "sha256-vZ+8zg5RueG7oU4FafbOPpiRp8Gvh3ZhotTvW+6mpOM=",
     "unpack": "file",
-    "tag": "v0.9.1",
-    "version": "0.9.1"
+    "tag": "v0.9.3.1",
+    "version": "0.9.3.1"
   }
 }

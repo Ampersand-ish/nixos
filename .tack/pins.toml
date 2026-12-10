@@ -99,8 +99,10 @@ nixpkgs = "nixpkgs"
 [inputs.import-tree]
 url = "github:vic/import-tree"
 
+# The pin follows the newest v<numbers> tag.
 [inputs.lanzaboote]
-url = "github:nix-community/lanzaboote/v1.1.0"
+url = "github:nix-community/lanzaboote"
+tag = "v{version}"
 
 [inputs.lanzaboote.follows]
 nixpkgs = "nixpkgs"
@@ -141,14 +143,6 @@ url = "github:NixOS/nixpkgs/nixos-unstable"
 # `tack update` removes the patch when the pull request lands.
 patches = ["https://github.com/NixOS/nixpkgs/pull/581673"]
 
-# Zotero 10.0.4 in nixpkgs builds Zotero's Firefox-based runtime from ESR
-# 153, but Zotero 10.0.4's omni.ja patch script only supports ESR 140 (the
-# AboutTranslations actor was refactored in ActorManagerParent.sys.mjs),
-# so the build fails. Pin to the last nixos-unstable rev where Zotero
-# (10.0.2, ESR 140) built. Drop once nixpkgs adapts Zotero to ESR 153.
-[inputs.nixpkgs-zotero]
-url = "github:NixOS/nixpkgs/545c226a9af7f59fba5c3873f7c6a65e014c8f5f"
-
 [inputs.noctalia-shell]
 # Upstream renamed the repository from noctalia-shell to noctalia; tack does not
 # follow the GitHub redirect. The pin name stays, because modules use it.
@@ -160,14 +154,6 @@ nixpkgs = "nixpkgs"
 [inputs.smithay-spicy-src]
 url = "github:losnoco/smithay/spicy-master"
 type = "fetch"
-
-# SolidCraft: parametric 3D CAD in Rust; upstream flake builds it from source.
-# Pinned to the stable tag (GitHub "Latest" is often a prerelease). Bump the tag to update.
-[inputs.solidcraft]
-url = "github:tangency-labs/solidcraft/v0.45.0"
-
-[inputs.solidcraft.follows]
-nixpkgs = "nixpkgs"
 
 [inputs.sops-nix]
 url = "github:Mic92/sops-nix"
@@ -182,10 +168,33 @@ url = "github:nix-community/stylix"
 nixpkgs = "nixpkgs"
 
 # tack itself: nixpkgs still has 1.0.1, which has no freeze/patch/tree. No
-# nixpkgs follow, so the build uses upstream's own pins. After a bump, run
+# nixpkgs follow, so the build uses upstream's own pins. The pin follows the
+# newest v<numbers> tag. When `tack update` moves this pin, run
 # `tack init --resolver` to refresh .tack/default.nix.
 [inputs.tack]
-url = "github:manic-systems/tack/v2.0.0"
+url = "github:manic-systems/tack"
+tag = "v{version}"
+
+# Sources for packages that this configuration builds. Each pin follows the
+# default branch, so `tack update` can bring new commits.
+# qylock: SDDM themes (pkgs/sddm-theme-qylock).
+[inputs.qylock-src]
+url = "github:Darkkal44/qylock"
+type = "fetch"
+group = "sources"
+
+# Bebas Neue font by Dharma Type (modules/desktop/fonts.nix).
+[inputs.bebas-neue-src]
+url = "github:dharmatype/Bebas-Neue"
+type = "fetch"
+group = "sources"
+
+# Microsoft Aptos fonts (modules/desktop/fonts.nix). The URL has no version,
+# so this pin moves only if Microsoft replaces the file at the same URL.
+[inputs.aptos-fonts]
+url = "https://download.microsoft.com/download/8/6/0/860a94fa-7feb-44ef-ac79-c072d9113d69/Microsoft%20Aptos%20Fonts.zip"
+type = "fixed"
+unpack = "file"
 
 # AppImage releases for the packages in pkgs/ (see modules/flake/overlays.nix).
 # Each pin follows the newest release tag, so `tack update` can bring a new
@@ -199,6 +208,15 @@ group = "appimages"
 
 [inputs.triforce]
 url = "https://git.triforceproject.com/triforce/downloads/releases/download/{tag}/Triforce-{tag}-x86_64.AppImage"
+type = "fixed"
+unpack = "file"
+tag = "v{version}"
+group = "appimages"
+
+# SolidCraft: parametric 3D CAD in Rust (tangency-labs/solidcraft). The template
+# skips nightly tags. It does not read the GitHub prerelease flag.
+[inputs.solidcraft]
+url = "https://github.com/tangency-labs/solidcraft/releases/download/{tag}/solidcraft-{version}-linux-x86_64.AppImage"
 type = "fixed"
 unpack = "file"
 tag = "v{version}"

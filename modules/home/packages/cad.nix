@@ -7,7 +7,7 @@
       home.packages = with pkgs; [
         freecad
         openscad
-        solidcraft # upstream flake input (tangency-labs/solidcraft)
+        solidcraft # own package (pkgs/solidcraft), AppImage from tangency-labs/solidcraft
         mitcad # own package (pkgs/mitcad), AppImage from mitcad.org
         kicad
         orca-slicer

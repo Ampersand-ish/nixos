@@ -1,23 +1,19 @@
 # One SDDM theme from Darkkal44/qylock (Qt6). Pick it with `theme` (a directory
 # name under themes/ upstream, e.g. pixel-sakura, enfield, pixel-coffee).
 # The video themes need Qt5Compat.GraphicalEffects and QtMultimedia in SDDM's
-# extraPackages (see modules/desktop/sddm.nix). Bump rev + hash to update.
+# extraPackages (see modules/desktop/sddm.nix). The source and its version come
+# from the `qylock-src` tack pin (see modules/flake/overlays.nix); update with
+# `tack update qylock-src`.
 {
   lib,
   stdenvNoCC,
-  fetchFromGitHub,
+  src,
+  version,
   theme ? "pixel-sakura",
 }:
 stdenvNoCC.mkDerivation {
   pname = "sddm-theme-qylock-${theme}";
-  version = "0-unstable-2026-11-04";
-
-  src = fetchFromGitHub {
-    owner = "Darkkal44";
-    repo = "qylock";
-    rev = "c2933f27b655a999911e6699e1b2c67e59cbd428";
-    hash = "sha256-uTPmmZ/khZVpImOGqgFKPqMtJ1M/GGvQxLsQ7Dk60JQ=";
-  };
+  inherit src version;
 
   dontBuild = true;
   installPhase = ''

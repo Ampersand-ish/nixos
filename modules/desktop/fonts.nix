@@ -1,5 +1,6 @@
 # System fonts (Stylix sets the defaults; this is the installed set).
-{ ... }:
+# The sources of the two fonts built here are tack pins (.tack/pins.toml).
+{ inputs, ... }:
 {
   flake.modules.nixos.fonts =
     { pkgs, ... }:
@@ -29,13 +30,8 @@
           poppins
           (stdenvNoCC.mkDerivation {
             pname = "bebas-neue";
-            version = "2.000-unstable-2022-07-04";
-            src = fetchFromGitHub {
-              owner = "dharmatype";
-              repo = "Bebas-Neue";
-              rev = "46e72cec95ee599f72c0de4a12cfe64828949236";
-              hash = "sha256-dtllW1h2yxklwh7dztWeMbIfBGWllMt15S1fZO1YJUs=";
-            };
+            version = "2.000-unstable-${builtins.substring 0 7 inputs._meta.bebas-neue-src.rev}";
+            src = inputs.bebas-neue-src;
             installPhase = ''
               install -Dm444 -t $out/share/fonts/truetype \
                 "fonts/BebasNeue(2018)ByDhamraType/ttf/BebasNeue-Regular.ttf"
@@ -49,14 +45,12 @@
           (stdenvNoCC.mkDerivation {
             pname = "aptos-fonts";
             version = "1.0";
-            src = fetchzip {
-              url = "https://download.microsoft.com/download/8/6/0/860a94fa-7feb-44ef-ac79-c072d9113d69/Microsoft%20Aptos%20Fonts.zip";
-              stripRoot = false;
-              hash = "sha256-jkYOP5upe+zMnuQtDLCAcaG1ocbx1iHm1ygW9pqGTig=";
-            };
+            src = inputs.aptos-fonts; # the zip file
+            nativeBuildInputs = [ unzip ];
+            dontUnpack = true;
             installPhase = ''
               mkdir -p $out/share/fonts/truetype/aptos
-              find . -name '*.ttf' -exec cp {} $out/share/fonts/truetype/aptos/ \;
+              unzip -j $src '*.ttf' -d $out/share/fonts/truetype/aptos
             '';
             meta = {
               description = "Aptos font family by Microsoft";

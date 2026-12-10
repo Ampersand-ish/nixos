@@ -7,6 +7,12 @@ let
     src = inputs.${name};
     version = builtins.substring 1 (-1) inputs._meta.${name}.tag; # drop the "v"
   };
+  # Source packages: a tack pin of type "fetch" holds the source tree. A branch
+  # has no version number, so the version names the locked commit.
+  sourcePin = name: {
+    src = inputs.${name};
+    version = "0-unstable-${builtins.substring 0 7 inputs._meta.${name}.rev}";
+  };
 in
 {
   flake.overlays.default = final: prev: {
@@ -15,11 +21,13 @@ in
       smithaySrc = inputs.smithay-spicy-src;
     };
     sddm-theme-field = final.callPackage ../../pkgs/sddm-theme-field/package.nix { };
-    sddm-theme-qylock = final.callPackage ../../pkgs/sddm-theme-qylock/package.nix { };
+    sddm-theme-qylock = final.callPackage ../../pkgs/sddm-theme-qylock/package.nix (
+      sourcePin "qylock-src"
+    );
     savage-wind = final.callPackage ../../pkgs/savage-wind/package.nix (appimagePin "savage-wind");
     triforce = final.callPackage ../../pkgs/triforce/package.nix (appimagePin "triforce");
     mitcad = final.callPackage ../../pkgs/mitcad/package.nix (appimagePin "mitcad");
-    solidcraft = inputs.solidcraft.packages.${final.stdenv.hostPlatform.system}.solidcraft;
+    solidcraft = final.callPackage ../../pkgs/solidcraft/package.nix (appimagePin "solidcraft");
     # Pin manager for .tack/pins.toml; replaces nixpkgs' older tack (see the pin).
     tack = inputs.tack.packages.${final.stdenv.hostPlatform.system}.tack;
 
@@ -97,39 +105,11 @@ in
         '';
       });
 
-    # Zotero 10.0.4 in nixpkgs breaks against Firefox ESR 153 (Zotero's omni.ja
-    # patch script targets ESR 140) -- see the nixpkgs-zotero input in flake.nix.
-    zotero = inputs.nixpkgs-zotero.legacyPackages.${final.system}.zotero;
-
     # With the gvfs GIO module loaded (services.gvfs), GFile returns
     # "magnet:///?xt=..." for "magnet:?xt=...". Transmission rejects that form,
     # so a clicked magnet link opens Fragments but adds no torrent.
     fragments = prev.fragments.overrideAttrs (old: {
       patches = (old.patches or [ ]) ++ [ ../../pkgs/fragments/magnet-gvfs-uri.patch ];
-    });
-
-    # 0.8.2 regressed Steam popup/context menus (open then instantly dismiss).
-    # Pin to 0.8.1 until upstream lands a fix. cargoDeps must be rebuilt alongside
-    # src (overriding cargoHash alone keeps the old vendor derivation).
-    xwayland-satellite = prev.xwayland-satellite.overrideAttrs (old: {
-      version = "0.8.1";
-      src = final.fetchFromGitHub {
-        owner = "Supreeeme";
-        repo = "xwayland-satellite";
-        tag = "v0.8.1";
-        hash = "sha256-BUE41HjLIGPjq3U8VXPjf8asH8GaMI7FYdgrIHKFMXA=";
-      };
-      cargoDeps = final.rustPlatform.fetchCargoVendor {
-        name = "xwayland-satellite-0.8.1-vendor";
-        src = final.fetchFromGitHub {
-          owner = "Supreeeme";
-          repo = "xwayland-satellite";
-          tag = "v0.8.1";
-          hash = "sha256-BUE41HjLIGPjq3U8VXPjf8asH8GaMI7FYdgrIHKFMXA=";
-        };
-        hash = "sha256-16L6gsvze+m7XCJlOA1lsPNELE3D364ef2FTdkh0rVY=";
-      };
-      cargoHash = "sha256-16L6gsvze+m7XCJlOA1lsPNELE3D364ef2FTdkh0rVY=";
     });
   };
 
