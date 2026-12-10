@@ -1,0 +1,15 @@
+--- a/src/app.rs	2026-12-05 13:48:50.684682569 +0100
++++ b/src/app.rs	2026-12-05 13:48:50.695784915 +0100
+@@ -563,6 +563,12 @@
+             } else {
+                 // URI, means magnet or torrent link
+                 let uri = file.uri().to_string();
++                // gvfs returns "magnet:///?xt=..." for "magnet:?xt=...".
++                // Transmission rejects that form.
++                let uri = match uri.strip_prefix("magnet:///?") {
++                    Some(query) => format!("magnet:?{query}"),
++                    None => uri,
++                };
+                 self.imp().add_torrent_by_link(uri);
+             }
+         }

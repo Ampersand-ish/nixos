@@ -101,6 +101,13 @@ in
     # patch script targets ESR 140) -- see the nixpkgs-zotero input in flake.nix.
     zotero = inputs.nixpkgs-zotero.legacyPackages.${final.system}.zotero;
 
+    # With the gvfs GIO module loaded (services.gvfs), GFile returns
+    # "magnet:///?xt=..." for "magnet:?xt=...". Transmission rejects that form,
+    # so a clicked magnet link opens Fragments but adds no torrent.
+    fragments = prev.fragments.overrideAttrs (old: {
+      patches = (old.patches or [ ]) ++ [ ../../pkgs/fragments/magnet-gvfs-uri.patch ];
+    });
+
     # 0.8.2 regressed Steam popup/context menus (open then instantly dismiss).
     # Pin to 0.8.1 until upstream lands a fix. cargoDeps must be rebuilt alongside
     # src (overriding cargoHash alone keeps the old vendor derivation).
