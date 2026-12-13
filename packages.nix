@@ -325,7 +325,7 @@ pkgs: with pkgs; {
 
     # modules/graphics/amdgpu.nix
     amdgpu = [
-      nvtopPackages.amd
+      nvtop
       radeontop
       vulkan-tools
       libva-utils
@@ -333,7 +333,7 @@ pkgs: with pkgs; {
 
     # modules/graphics/nvidia.nix
     nvidia = [
-      nvtopPackages.nvidia
+      nvtop
       libva-utils
       vulkan-tools
     ];

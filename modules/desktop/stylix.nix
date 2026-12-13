@@ -72,6 +72,9 @@
       gnome.enable = false;
       mpv.enable = false;
       zed.enable = false;
+      # river is not installed. The Stylix target sets the old option name
+      # `wayland.windowManager.river.settings`, which gives a rename warning.
+      river.enable = false;
       # kept ON (defaults): fontconfig, font-packages, fzf, mangohud, cursor
     };
   };
