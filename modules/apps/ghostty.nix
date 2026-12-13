@@ -39,6 +39,8 @@
             "ctrl+minus=decrease_font_size:1"
             "ctrl+zero=reset_font_size"
             "shift+enter=text:\\n"
+            # Ghostty binds ctrl+enter to toggle_fullscreen by default.
+            "ctrl+enter=unbind"
           ];
 
           # Splits
