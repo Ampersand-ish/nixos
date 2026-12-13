@@ -4,8 +4,11 @@
 { ... }:
 {
   flake.modules.nixos.sddm =
-    { pkgs, ... }:
+    { config, pkgs, ... }:
     let
+      # The greeter runs as the `sddm` user and cannot see the cursor theme in
+      # the Home Manager profile. Without a theme, the pointer does not show.
+      inherit (config.stylix) cursor;
       qylock = pkgs.sddm-theme-qylock.override { theme = "pixel-sakura"; };
     in
     {
@@ -15,8 +18,15 @@
         package = pkgs.kdePackages.sddm;
         theme = qylock.themeName;
         extraPackages = (import ../../packages.nix pkgs).extra.sddm;
+        settings.Theme = {
+          CursorTheme = cursor.name;
+          CursorSize = cursor.size;
+        };
       };
       services.displayManager.defaultSession = "niri";
-      environment.systemPackages = [ qylock ];
+      environment.systemPackages = [
+        qylock
+        cursor.package
+      ];
     };
 }
