@@ -423,5 +423,10 @@ pkgs: with pkgs; {
 
     # modules/hardware/printing.nix: printer drivers.
     printing = [ gutenprint ];
+
+    # modules/system/nix.nix: libraries that nix-ld gives to prebuilt binaries.
+    nix-ld = [
+      gmp
+    ];
   };
 }

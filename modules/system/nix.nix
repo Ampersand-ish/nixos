@@ -46,7 +46,10 @@
       programs.tack.enable = true;
 
       # LazyVim/Mason and other prebuilt binaries need a dynamic loader.
-      programs.nix-ld.enable = true;
+      programs.nix-ld = {
+        enable = true;
+        libraries = (import ../../packages.nix pkgs).extra.nix-ld;
+      };
 
       environment.systemPackages = (import ../../packages.nix pkgs).system.nix;
     };
