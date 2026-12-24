@@ -242,8 +242,18 @@ window-rule {
 
 // Web Browser maximization
 window-rule {
-    match app-id="^google-chrome$"
+    match app-id="^google-chrome$" title=r" - Google Chrome$"
     open-maximized true
+}
+
+// Chrome pop-ups (Picture-in-Picture, Document PiP: Spotify/YouTube mini
+// player, Google Meet) open as floating windows. Normal Chrome windows end
+// their title with " - Google Chrome"; pop-ups do not.
+window-rule {
+    match app-id="^google-chrome$"
+    exclude title=r" - Google Chrome$"
+    open-floating true
+    default-floating-position x=24 y=24 relative-to="bottom-right"
 }
 
 // Steam notification toasts position
