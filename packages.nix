@@ -89,6 +89,7 @@ pkgs: with pkgs; {
     gaming = [
       lutris
       heroic
+      prismlauncher # Minecraft launcher (Java Edition)
       umu-launcher
       winetricks
       gamescope
